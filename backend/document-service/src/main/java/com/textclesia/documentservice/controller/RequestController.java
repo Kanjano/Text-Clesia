@@ -15,11 +15,20 @@ public class RequestController {
     @Autowired
     private RequestRepository requestRepository;
 
+    @Autowired
+    private com.textclesia.documentservice.client.NotificationClient notificationClient;
+
     @PostMapping
     public ResponseEntity<Request> createRequest(@RequestBody Request request) {
         request.setStatus("PENDING");
-        // TODO: Trigger PDF Generation and Notification
-        return ResponseEntity.ok(requestRepository.save(request));
+        Request savedRequest = requestRepository.save(request);
+        try {
+            // TODO: In real app, fetch User email from User Service or Token
+            notificationClient.sendNotification("user@example.com", "New Request Created: " + savedRequest.getId());
+        } catch (Exception e) {
+            System.err.println("Failed to send notification: " + e.getMessage());
+        }
+        return ResponseEntity.ok(savedRequest);
     }
 
     @GetMapping("/user/{userId}")
