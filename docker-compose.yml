@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  oracle:
+    image: gvenzl/oracle-free:latest
+    container_name: text-clesia-db
+    ports:
+      - "1521:1521"
+    environment:
+      - ORACLE_PASSWORD=password
+      - APP_USER=textclesia
+      - APP_USER_PASSWORD=password
+    volumes:
+      - ./database/schema.sql:/container-entrypoint-initdb.d/init.sql
+    restart: always
+
+#  # Optional: If we want to containerize the backend services as well later
+#  discovery-service:
+#    build: ./backend/discovery-service
+#    ports:
+#      - "8761:8761"
+#    depends_on:
+#      - oracle

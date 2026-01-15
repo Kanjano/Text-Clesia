@@ -1,0 +1,4 @@
+com/textclesia/userservice/controller/UserController.class
+com/textclesia/userservice/UserServiceApplication.class
+com/textclesia/userservice/repository/UserRepository.class
+com/textclesia/userservice/model/User.class
