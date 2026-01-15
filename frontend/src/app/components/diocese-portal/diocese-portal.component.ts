@@ -6,6 +6,6 @@ import { Component } from '@angular/core';
   templateUrl: './diocese-portal.html',
   styleUrl: './diocese-portal.css',
 })
-export class DiocesePortal {
+export class DiocesePortalComponent {
 
 }

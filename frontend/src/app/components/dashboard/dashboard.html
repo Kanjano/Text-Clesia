@@ -1,1 +1,14 @@
-<p>dashboard works!</p>
+<div class="dashboard-container">
+    <header>
+        <h1>Welcome, {{ currentUser?.username }}</h1>
+        <button (click)="logout()">Logout</button>
+    </header>
+    <div class="content">
+        <div class="card">
+            <h3>Request Document</h3>
+            <p>Request a new certificate from your diocese.</p>
+            <a routerLink="/request" class="btn">New Request</a>
+        </div>
+        <!-- Add more cards for other features -->
+    </div>
+</div>
